@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap {
+      position: absolute; left: 120px; width: 660px; bottom: 680px;
+      text-align: center; opacity: 0; visibility: hidden; overflow: visible;
+    }
+    .cap .txt {
+      display: inline-block;
+      font-family: "Inter", sans-serif; font-weight: 900; font-size: 58px; line-height: 1.12;
+      color: #fff6ef; -webkit-text-stroke: 12px #4a0d18; paint-order: stroke fill;
+      text-shadow: 0 6px 0 rgba(40, 4, 12, 0.45);
+    }
+    .cap .w { color: #5fe3ff; }
+    .cap .n { color: #ffe27a; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div class="cap" id="cap-0" data-s="6.06" data-e="8.040000000000001"><span class="txt">Primeiro, ele desce pelo esôfago,</span></div>
+    <div class="cap" id="cap-1" data-s="8.06" data-e="8.940000000000001"><span class="txt">um tubo de músculo</span></div>
+    <div class="cap" id="cap-2" data-s="8.96" data-e="10.21"><span class="txt">que se contrai em ondas</span></div>
+    <div class="cap" id="cap-3" data-s="10.23" data-e="11.91"><span class="txt">e empurra tudo para baixo.</span></div>
+    <div class="cap" id="cap-4" data-s="13.53" data-e="15.21"><span class="txt">Depois, cai no estômago.</span></div>
+    <div class="cap" id="cap-5" data-s="15.23" data-e="16.36"><span class="txt">Aqui dentro, o ácido</span></div>
+    <div class="cap" id="cap-6" data-s="16.38" data-e="17.650000000000002"><span class="txt">é tão forte que chega</span></div>
+    <div class="cap" id="cap-7" data-s="17.67" data-e="19.049999999999997"><span class="txt">perto de <span class="n">pH 2</span>.</span></div>
+    <div class="cap" id="cap-8" data-s="20.53" data-e="21.490000000000002"><span class="txt">A <span class="w">água</span> segue para</span></div>
+    <div class="cap" id="cap-9" data-s="21.51" data-e="23.01"><span class="txt">o intestino delgado.</span></div>
+    <div class="cap" id="cap-10" data-s="23.03" data-e="24.3"><span class="txt">As paredes são cobertas</span></div>
+    <div class="cap" id="cap-11" data-s="24.32" data-e="25.830000000000002"><span class="txt">por milhões de dobrinhas,</span></div>
+    <div class="cap" id="cap-12" data-s="25.85" data-e="27.04"><span class="txt">as vilosidades,</span></div>
+    <div class="cap" id="cap-13" data-s="27.06" data-e="27.830000000000002"><span class="txt">que somam cerca de</span></div>
+    <div class="cap" id="cap-14" data-s="27.85" data-e="29.4"><span class="txt"><span class="n">30</span> metros quadrados.</span></div>
+    <div class="cap" id="cap-15" data-s="31.55" data-e="32.32"><span class="txt">Por elas, a <span class="w">água</span></span></div>
+    <div class="cap" id="cap-16" data-s="32.34" data-e="33.709999999999994"><span class="txt">atravessa para o sangue,</span></div>
+    <div class="cap" id="cap-17" data-s="33.73" data-e="35.029999999999994"><span class="txt">que é feito principalmente</span></div>
+    <div class="cap" id="cap-18" data-s="35.05" data-e="35.75"><span class="txt">de <span class="w">água</span>.</span></div>
+    <div class="cap" id="cap-19" data-s="37.03" data-e="37.97"><span class="txt">E o coração bombeia</span></div>
+    <div class="cap" id="cap-20" data-s="37.99" data-e="38.62"><span class="txt">esse sangue</span></div>
+    <div class="cap" id="cap-21" data-s="38.64" data-e="39.9"><span class="txt">para o corpo inteiro.</span></div>
+    <div class="cap" id="cap-22" data-s="39.92" data-e="40.57"><span class="txt">Ele bate cerca de</span></div>
+    <div class="cap" id="cap-23" data-s="40.59" data-e="42.449999999999996"><span class="txt"><span class="n">100 mil</span> vezes por dia.</span></div>
+    <div class="cap" id="cap-24" data-s="44.03" data-e="45.5"><span class="txt">Até chegar aos rins.</span></div>
+    <div class="cap" id="cap-25" data-s="45.52" data-e="46.29"><span class="txt">Eles filtram uns</span></div>
+    <div class="cap" id="cap-26" data-s="46.31" data-e="48.01"><span class="txt"><span class="n">180 litros</span> de líquido</span></div>
+    <div class="cap" id="cap-27" data-s="48.03" data-e="48.47"><span class="txt">por dia,</span></div>
+    <div class="cap" id="cap-28" data-s="48.49" data-e="50.2"><span class="txt">e reaproveitam quase tudo.</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const fit = window.__hyperframes && window.__hyperframes.fitTextFontSize;
+      document.querySelectorAll(".cap").forEach((el) => {
+        const s = +el.dataset.s, e = +el.dataset.e;
+        const txt = el.querySelector(".txt");
+        if (fit) {
+          const r = fit(txt.textContent, { fontFamily: "Inter", fontWeight: 900, maxWidth: 650, baseFontSize: 58, minFontSize: 44 });
+          if (r && r.fontSize) txt.style.fontSize = r.fontSize + "px";
+        }
+        tl.set(el, { visibility: "visible" }, s);
+        tl.fromTo(el, { opacity: 0, scale: 0.9, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(2)" }, s);
+        tl.to(el, { opacity: 0, duration: 0.1, ease: "power2.in" }, e - 0.1);
+        tl.set(el, { opacity: 0, visibility: "hidden" }, e);
+      });
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

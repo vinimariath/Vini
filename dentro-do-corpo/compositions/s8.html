@@ -1,0 +1,97 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(120% 80% at 50% 40%, #f8c4ad 0%, #f4b49c 45%, #ec9682 100%);
+    }
+    #s8-cam {
+      position: absolute;
+      inset: 0;
+    }
+    #s8-svg {
+      overflow: visible;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .s8-t {
+      position: absolute;
+      left: 120px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 100px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: #5e1220;
+    }
+    #s8-t1 {
+      top: 300px;
+    }
+    #s8-t2 {
+      top: 404px;
+    }
+    #s8-t3 {
+      top: 508px;
+      color: #075e86;
+    }
+  </style>
+  <div id="root" data-composition-id="s8" data-width="1080" data-height="1920">
+    <div id="s8-cam">
+      <svg id="s8-svg" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+        <!-- corpo de frente -->
+        <g id="s8-body" fill="#5e1220">
+          <ellipse cx="540" cy="760" rx="118" ry="146" />
+          <rect x="488" y="880" width="104" height="90" />
+          <path d="M 250 1000 C 270 950 360 930 450 925 L 630 925 C 720 930 810 950 830 1000 L 850 1300 C 860 1500 830 1700 800 1980 L 280 1980 C 250 1700 220 1500 230 1300 Z" />
+          <path d="M 250 1000 C 210 1100 190 1300 180 1500 L 170 1700 L 230 1705 L 255 1360 Z" />
+          <path d="M 830 1000 C 870 1100 890 1300 900 1500 L 910 1700 L 850 1705 L 825 1360 Z" />
+        </g>
+        <!-- órgãos -->
+        <g id="s8-organs">
+          <path d="M 540 880 L 540 1150" stroke="#a0293a" stroke-width="24" stroke-linecap="round" />
+          <path d="M 560 1010 C 530 985 495 995 497 1028 C 500 1060 540 1085 575 1110 C 610 1085 650 1060 652 1028 C 654 995 618 985 590 1010 Z" fill="#c22a3a" stroke="#7a1022" stroke-width="4" />
+          <path d="M 545 1150 C 600 1120 690 1140 700 1200 C 712 1270 650 1310 600 1290 C 570 1278 560 1250 580 1235 C 610 1215 640 1230 650 1205 C 655 1180 610 1170 560 1190 Z" fill="#d04a50" stroke="#7a1022" stroke-width="4" />
+          <ellipse cx="385" cy="1300" rx="40" ry="66" fill="#8e2333" stroke="#c2414a" stroke-width="5" />
+          <ellipse cx="700" cy="1340" rx="40" ry="66" fill="#8e2333" stroke="#c2414a" stroke-width="5" />
+          <path d="M 455 1385 L 625 1385 C 655 1385 655 1430 625 1430 L 455 1430 C 425 1430 425 1475 455 1475 L 625 1475 C 655 1475 655 1520 625 1520 L 455 1520 C 425 1520 425 1565 455 1565 L 600 1565" fill="none" stroke="#e0605e" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="540" cy="1700" rx="60" ry="46" fill="#f2c2b0" />
+        </g>
+        <!-- o caminho da água -->
+        <path
+          id="s8-path"
+          d="M 540 860 L 540 1170 C 580 1160 650 1170 660 1220 C 668 1270 620 1290 610 1340 L 610 1385 L 455 1385 C 425 1385 425 1430 455 1430 L 625 1430 C 655 1430 655 1475 625 1475 L 455 1475 C 425 1475 425 1520 455 1520 L 625 1520 C 760 1520 790 1300 760 1150 C 740 1060 680 1040 640 1045 L 610 1050 C 520 1060 420 1120 400 1230 L 390 1300 C 400 1450 460 1600 540 1700"
+          fill="none"
+          stroke="#2ad4ff"
+          stroke-width="14"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <circle id="s8-dot" cx="540" cy="1700" r="22" fill="#2ad4ff" stroke="#e8fbff" stroke-width="5" />
+      </svg>
+    </div>
+    <div class="s8-t" id="s8-t1">Tudo isso,</div>
+    <div class="s8-t" id="s8-t2">sem você</div>
+    <div class="s8-t" id="s8-t3">perceber.</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const path = document.getElementById("s8-path");
+      const L = path.getTotalLength();
+      // recuo: da bexiga até o corpo inteiro
+      tl.fromTo("#s8-cam", { scale: 4, filter: "blur(10px)", transformOrigin: "540px 1700px" }, { scale: 1, filter: "blur(0px)", duration: 1.9, ease: "power2.inOut" }, 0);
+      tl.fromTo("#s8-dot", { scale: 1, transformOrigin: "540px 1700px" }, { scale: 1, duration: 0.01 }, 0);
+      // o caminho se desenha da boca até a bexiga
+      tl.fromTo(path, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 2.6, ease: "power1.inOut" }, 1.0);
+      tl.fromTo("#s8-dot", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 3.5);
+      // títulos
+      tl.fromTo("#s8-t1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.1);
+      tl.fromTo("#s8-t2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 3.95);
+      tl.fromTo("#s8-t3", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 4.25);
+      window.__timelines["s8"] = tl;
+    })();
+  </script>
+</template>

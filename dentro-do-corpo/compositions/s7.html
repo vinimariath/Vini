@@ -1,0 +1,199 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(85% 55% at 55% 55%, #f29a80 0%, #e07a66 55%, #c4544e 100%);
+    }
+    #s7-world {
+      position: absolute;
+      inset: 0;
+    }
+    #s7-svg {
+      overflow: visible;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .s7-label {
+      position: absolute;
+      left: 120px;
+      top: 300px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 96px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: #fff6ef;
+      text-shadow: 0 5px 0 rgba(60, 8, 18, 0.45);
+    }
+    #s7-count {
+      position: absolute;
+      left: 120px;
+      top: 410px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 150px;
+      line-height: 1;
+      color: #fff6ef;
+      text-shadow: 0 8px 0 rgba(60, 8, 18, 0.5);
+    }
+    #s7-tag {
+      position: absolute;
+      left: 126px;
+      top: 568px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 44px;
+      color: #fff6ef;
+      text-shadow: 0 4px 0 rgba(60, 8, 18, 0.5);
+    }
+    #s7-meter {
+      position: absolute;
+      left: 120px;
+      top: 640px;
+      width: 760px;
+      height: 110px;
+    }
+    #s7-track {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 760px;
+      height: 40px;
+      border-radius: 20px;
+      border: 4px solid #fff6ef;
+      background: #f2d36b;
+      overflow: hidden;
+    }
+    #s7-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 99%;
+      height: 100%;
+      background: #b8142a;
+      transform-origin: 0% 50%;
+    }
+    #s7-mlabel {
+      position: absolute;
+      left: 2px;
+      top: 54px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 40px;
+      color: #fff6ef;
+      text-shadow: 0 4px 0 rgba(60, 8, 18, 0.5);
+    }
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1080" data-height="1920">
+    <div id="s7-world">
+      <svg id="s7-svg" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+        <defs>
+          <radialGradient id="s7-cap-g" cx="60%" cy="35%" r="75%">
+            <stop offset="0" stop-color="#d4505a" />
+            <stop offset="1" stop-color="#8e2333" />
+          </radialGradient>
+        </defs>
+        <g transform="translate(640 1010) scale(0.86) translate(-630 -870)">
+          <!-- artéria e veia renais -->
+          <path id="s7-art" d="M -40 790 C 200 790 360 820 490 845" stroke="#c22a3a" stroke-width="46" fill="none" stroke-linecap="round" />
+          <path id="s7-vein" d="M 490 905 C 360 930 200 950 -40 950" stroke="#5a6cae" stroke-width="46" fill="none" stroke-linecap="round" />
+          <!-- ureter -->
+          <path id="s7-ureter" d="M 505 960 C 480 1060 470 1200 470 1400 L 470 2400" stroke="#f2c2b0" stroke-width="36" fill="none" stroke-linecap="round" />
+          <!-- rim -->
+          <path d="M 600 590 C 760 590 840 720 840 870 C 840 1020 760 1150 600 1150 C 480 1150 420 1080 430 1010 C 438 960 480 930 480 870 C 480 810 438 780 430 730 C 420 660 480 590 600 590 Z" fill="url(#s7-cap-g)" stroke="#6a1424" stroke-width="8" />
+          <path d="M 605 625 C 735 625 805 735 805 870 C 805 1005 735 1115 605 1115 C 510 1115 465 1060 472 1010 C 478 965 515 930 515 870 C 515 810 478 775 472 730 C 465 680 510 625 605 625 Z" fill="#c2414a" />
+          <!-- pirâmides da medula -->
+          <g fill="#8e1f30">
+            <path d="M 560 660 L 640 668 L 575 800 Z" />
+            <path d="M 680 690 L 750 740 L 610 820 Z" />
+            <path d="M 770 810 L 780 900 L 625 868 Z" />
+            <path d="M 770 960 L 740 1040 L 615 920 Z" />
+            <path d="M 690 1070 L 610 1090 L 585 950 Z" />
+          </g>
+          <g stroke="#a8303c" stroke-width="4" opacity="0.8">
+            <path d="M 600 680 L 578 790" /><path d="M 712 720 L 620 812" /><path d="M 775 855 L 632 868" /><path d="M 755 1000 L 622 925" /><path d="M 650 1080 L 592 958" />
+          </g>
+          <!-- pelve renal -->
+          <path d="M 590 790 C 640 830 640 910 590 950 C 560 975 520 970 505 960 C 470 930 470 810 505 785 C 525 770 565 772 590 790 Z" fill="#f2c2b0" />
+          <!-- fluxo -->
+          <g id="s7-flow">
+            <circle class="s7-in" r="12" fill="#e8424a" /><circle class="s7-in" r="10" fill="#2ad4ff" stroke="#0a8fc2" stroke-width="2" /><circle class="s7-in" r="12" fill="#e8424a" /><circle class="s7-in" r="11" fill="#e8424a" /><circle class="s7-in" r="10" fill="#2ad4ff" stroke="#0a8fc2" stroke-width="2" /><circle class="s7-in" r="12" fill="#e8424a" />
+            <circle class="s7-out" r="12" fill="#8a96d8" /><circle class="s7-out" r="10" fill="#2ad4ff" stroke="#0a8fc2" stroke-width="2" /><circle class="s7-out" r="12" fill="#8a96d8" /><circle class="s7-out" r="11" fill="#8a96d8" /><circle class="s7-out" r="10" fill="#2ad4ff" stroke="#0a8fc2" stroke-width="2" /><circle class="s7-out" r="12" fill="#8a96d8" />
+          </g>
+          <g id="s7-drip">
+            <ellipse cx="0" cy="0" rx="20" ry="25" fill="#f2d36b" stroke="#c9a640" stroke-width="3" />
+            <ellipse cx="-6" cy="-8" rx="5" ry="7" fill="#fffbe0" />
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="s7-label" id="s7-name">RINS</div>
+    <div id="s7-count">180 L</div>
+    <div id="s7-tag">de líquido filtrado por dia</div>
+    <div id="s7-meter">
+      <div id="s7-track"><div id="s7-fill"></div></div>
+      <div id="s7-mlabel">≈ 99% volta para o sangue</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s7-world", { y: 1400, filter: "blur(12px)" }, { y: 0, filter: "blur(0px)", duration: 0.65, ease: "expo.out" }, 0);
+      // pontos ao longo de um caminho
+      function along(el, pathEl, t0, dur, from, to) {
+        const L = pathEl.getTotalLength();
+        const o = { p: from };
+        const place = () => {
+          const pt = pathEl.getPointAtLength(L * o.p);
+          el.setAttribute("cx", pt.x);
+          el.setAttribute("cy", pt.y);
+        };
+        place();
+        tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.1 }, t0);
+        tl.fromTo(o, { p: from }, { p: to, duration: dur, ease: "none", onUpdate: place }, t0);
+        tl.to(el, { opacity: 0, duration: 0.12 }, t0 + dur - 0.12);
+      }
+      const art = document.getElementById("s7-art");
+      const vein = document.getElementById("s7-vein");
+      const ure = document.getElementById("s7-ureter");
+      document.querySelectorAll(".s7-in").forEach((el, i) => {
+        along(el, art, 0.4 + i * 0.55, 1.4, 0, 1);
+        along(el, art, 3.9 + i * 0.45, 1.4, 0, 1);
+      });
+      document.querySelectorAll(".s7-out").forEach((el, i) => {
+        along(el, vein, 1.4 + i * 0.55, 1.5, 0, 1);
+        along(el, vein, 4.6 + i * 0.4, 1.5, 0, 1);
+      });
+      // o que sobra desce pelo ureter
+      const drip = document.getElementById("s7-drip");
+      const dp = { p: 0 };
+      const Lu = ure.getTotalLength();
+      const placeDrip = () => {
+        const pt = ure.getPointAtLength(Lu * dp.p);
+        drip.setAttribute("transform", "translate(" + pt.x + " " + pt.y + ")");
+      };
+      placeDrip();
+      tl.fromTo(drip, { opacity: 0 }, { opacity: 1, duration: 0.15 }, 5.6);
+      tl.fromTo(dp, { p: 0 }, { p: 0.42, duration: 2.0, ease: "power1.in", onUpdate: placeDrip }, 5.6);
+      // textos
+      tl.fromTo("#s7-name", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 1.3);
+      const c = { v: 0 };
+      const out = document.getElementById("s7-count");
+      const fmt = () => (out.textContent = Math.round(c.v) + " L");
+      tl.fromTo("#s7-count", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 2.2);
+      tl.fromTo(c, { v: 0 }, { v: 180, duration: 0.5, ease: "power3.out", onUpdate: fmt }, 2.2);
+      tl.fromTo("#s7-count", { scale: 1 }, { scale: 1.08, duration: 0.08, ease: "power2.out", transformOrigin: "0% 50%" }, 2.68);
+      tl.to("#s7-count", { scale: 1, duration: 0.3, ease: "power2.inOut" }, 2.76);
+      tl.fromTo("#s7-tag", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 3.0);
+      tl.fromTo("#s7-meter", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 4.95);
+      tl.fromTo("#s7-fill", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power3.out" }, 5.0);
+      tl.to(["#s7-name", "#s7-count", "#s7-tag", "#s7-meter"], { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 6.95);
+      // desce com a gota
+      tl.to("#s7-world", { y: -700, duration: 0.55, ease: "power3.in" }, 7.05);
+      window.__timelines["s7"] = tl;
+    })();
+  </script>
+</template>

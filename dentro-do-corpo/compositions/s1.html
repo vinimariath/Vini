@@ -1,0 +1,120 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(120% 80% at 70% 35%, #f8c4ad 0%, #f4b49c 45%, #ec9682 100%);
+    }
+    #s1-cam {
+      position: absolute;
+      inset: 0;
+    }
+    #s1-svg {
+      overflow: visible;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #s1-title {
+      position: absolute;
+      left: 120px;
+      top: 300px;
+      width: 840px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 100px;
+      line-height: 1.02;
+      letter-spacing: -0.01em;
+      color: #5e1220;
+    }
+    #s1-title .ln {
+      display: block;
+    }
+    #s1-title .agua {
+      color: #075e86;
+    }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <div id="s1-cam">
+      <svg id="s1-svg" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+        <defs>
+          <clipPath id="s1-glass-clip">
+            <path transform="translate(790 1265) rotate(-128)" d="M -95 0 L 95 0 L 78 310 Q 76 322 64 322 L -64 322 Q -76 322 -78 310 Z" />
+          </clipPath>
+          <radialGradient id="s1-drop-g" cx="35%" cy="30%" r="70%">
+            <stop offset="0" stop-color="#e8fbff" />
+            <stop offset="0.35" stop-color="#2ad4ff" />
+            <stop offset="1" stop-color="#0a8fc2" />
+          </radialGradient>
+        </defs>
+        <!-- cabeça de perfil -->
+        <g id="s1-head" transform="translate(0 140)">
+          <path
+            fill="#5e1220"
+            d="M -60 560 C 80 420 420 400 560 520 C 640 590 660 690 650 780 C 650 820 670 850 700 880 L 770 1000 C 785 1020 780 1045 750 1050 L 722 1056 C 716 1080 736 1095 741 1110 C 743 1125 722 1134 713 1140 C 736 1150 739 1175 716 1190 C 701 1200 701 1220 713 1240 C 721 1290 690 1330 620 1340 C 560 1345 520 1360 500 1420 L 520 1800 L -60 1800 Z"
+          />
+          <rect x="-60" y="1790" width="600" height="200" fill="#5e1220" />
+          <!-- garganta / esôfago aparece -->
+          <path id="s1-throat" d="M 700 1150 C 640 1160 600 1190 575 1250 C 545 1330 470 1450 440 1800 L 430 1900" fill="none" stroke="#a0293a" stroke-width="34" stroke-linecap="round" opacity="0" />
+          <!-- olho -->
+          <path d="M 590 780 Q 615 770 640 782" fill="none" stroke="#f4b49c" stroke-width="7" stroke-linecap="round" opacity="0.8" />
+        </g>
+        <!-- copo -->
+        <g id="s1-glass-g">
+          <rect id="s1-water" x="560" y="1215" width="560" height="700" fill="#2ad4ff" opacity="0.85" clip-path="url(#s1-glass-clip)" />
+          <path transform="translate(790 1265) rotate(-128)" d="M -95 0 L 95 0 L 78 310 Q 76 322 64 322 L -64 322 Q -76 322 -78 310 Z" fill="rgba(255,255,255,0.18)" stroke="#fff6ef" stroke-width="7" stroke-linejoin="round" />
+          <path transform="translate(790 1265) rotate(-128)" d="M 60 30 L 50 280" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.7" />
+        </g>
+        <!-- gota que viaja -->
+        <g id="s1-drop" opacity="0">
+          <circle cx="0" cy="0" r="15" fill="url(#s1-drop-g)" stroke="#0a8fc2" stroke-width="2" />
+          <circle cx="-5" cy="-5" r="4" fill="#ffffff" />
+        </g>
+      </svg>
+    </div>
+    <div id="s1-title">
+      <span class="ln" id="s1-t1">Para onde</span>
+      <span class="ln" id="s1-t2">vai um gole</span>
+      <span class="ln" id="s1-t3">d'<span class="agua">água</span>?</span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // frame 0 já é o gancho: título e copo na tela
+      tl.fromTo("#s1-glass-g", { x: 0, y: 0 }, { x: -8, y: -6, duration: 1.2, ease: "power2.inOut" }, 0);
+      tl.fromTo("#s1-water", { attr: { y: 1215 } }, { attr: { y: 1268 }, duration: 1.6, ease: "power1.inOut" }, 0.2);
+      // copo sai, garganta aparece
+      tl.to("#s1-glass-g", { x: 120, y: 60, opacity: 0, duration: 0.5, ease: "power3.in" }, 2.0);
+      tl.fromTo("#s1-throat", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 2.1);
+      // gota entra pela boca e desce pela garganta
+      const path = { p: 0 };
+      const pts = [
+        [705, 1290], [650, 1300], [606, 1336], [580, 1380], [566, 1405],
+      ];
+      function placeDrop() {
+        const n = pts.length - 1;
+        const f = Math.min(path.p * n, n - 0.0001);
+        const i = Math.floor(f), u = f - i;
+        const x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * u;
+        const y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * u;
+        document.querySelector("#s1-drop").setAttribute("transform", "translate(" + x + " " + y + ")");
+      }
+      placeDrop();
+      tl.fromTo("#s1-drop", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.3);
+      tl.fromTo(path, { p: 0 }, { p: 1, duration: 1.4, ease: "power1.inOut", onUpdate: placeDrop }, 2.3);
+      // título sai depois da fala (termina 3.73)
+      tl.to(["#s1-t1", "#s1-t2", "#s1-t3"], { opacity: 0, filter: "blur(8px)", duration: 0.2, stagger: 0.06, ease: "power2.in" }, 3.8);
+      // câmera mergulha na gota (gota termina no centro, ~9x)
+      tl.fromTo(
+        "#s1-cam",
+        { scale: 1, x: 0, y: 0, transformOrigin: "0px 0px" },
+        { scale: 9, x: 540 - 566 * 9, y: 820 - 1405 * 9, duration: 1.55, ease: "power3.in" },
+        4.0,
+      );
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,156 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #b82a35;
+    }
+    #s5-world {
+      position: absolute;
+      inset: 0;
+    }
+    #s5-plasma {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      background: linear-gradient(180deg, #a52430 0%, #c63c40 30%, #d04c48 50%, #c63c40 70%, #a52430 100%);
+    }
+    .s5-wall {
+      position: absolute;
+      left: -200px;
+      width: 1480px;
+      height: 300px;
+      background:
+        radial-gradient(70px 40px at 60px 50%, #a8303c 60%, transparent 62%) 0 0 / 150px 100%,
+        linear-gradient(180deg, #7c1c2c, #8e2333);
+    }
+    #s5-wall-t {
+      top: 0;
+      border-bottom: 18px solid #e0605e;
+    }
+    #s5-wall-b {
+      top: 1500px;
+      height: 420px;
+      border-top: 18px solid #e0605e;
+    }
+    .s5-c {
+      position: absolute;
+      left: 0;
+      top: 0;
+      border-radius: 50%;
+    }
+    .s5-face {
+      background: radial-gradient(circle, #9c0f1f 0 28%, #c81e2c 46%, #e8424a 64%, #b8142a 80%);
+      box-shadow: inset 0 0 0 5px rgba(90, 0, 15, 0.35);
+    }
+    .s5-edge {
+      border-radius: 999px;
+      background: linear-gradient(180deg, #e8424a, #b8142a 45%, #9c0f1f 55%, #c81e2c);
+    }
+    .s5-far {
+      opacity: 0.55;
+    }
+    .s5-d {
+      position: absolute;
+      left: 0;
+      top: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #e8fbff 0%, #2ad4ff 40%, #0a8fc2 100%);
+      border: 2px solid #0a8fc2;
+    }
+    .s5-label {
+      position: absolute;
+      left: 120px;
+      top: 300px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 96px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: #fff6ef;
+      text-shadow: 0 5px 0 rgba(60, 8, 18, 0.45);
+    }
+    #s5-tag {
+      position: absolute;
+      left: 124px;
+      top: 410px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 52px;
+      color: #fff6ef;
+      text-shadow: 0 4px 0 rgba(60, 8, 18, 0.5);
+    }
+    #s5-tag .agua {
+      color: #5fe3ff;
+    }
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+    <div id="s5-world">
+      <div id="s5-plasma"></div>
+      <div id="s5-cells"></div>
+      <div id="s5-dots"></div>
+      <div class="s5-wall" id="s5-wall-t"></div>
+      <div class="s5-wall" id="s5-wall-b"></div>
+    </div>
+    <div class="s5-label" id="s5-name">SANGUE</div>
+    <div id="s5-tag">plasma ≈ 90% <span class="agua">água</span></div>
+  </div>
+  <script>
+    (function () {
+      const host = document.getElementById("s5-cells");
+      // hemácias: [x, y, tamanho, tipo, camada]
+      const cells = [
+        [-80, 520, 200, "face", "far"], [260, 610, 170, "edge", "far"], [620, 500, 190, "face", "far"], [900, 640, 160, "edge", "far"],
+        [-200, 880, 160, "edge", "far"], [180, 980, 200, "face", "far"], [560, 1120, 170, "face", "far"], [880, 980, 190, "edge", "far"],
+        [40, 700, 260, "face", "near"], [430, 780, 240, "edge", "near"], [760, 820, 270, "face", "near"], [-260, 1060, 250, "face", "near"],
+        [330, 1180, 260, "face", "near"], [700, 1240, 230, "edge", "near"], [1040, 700, 250, "face", "near"], [1100, 1120, 240, "face", "near"],
+        [-420, 760, 250, "edge", "near"], [-520, 1000, 240, "face", "far"],
+      ];
+      cells.forEach((c, i) => {
+        const el = document.createElement("div");
+        el.className = "s5-c " + (c[3] === "face" ? "s5-face" : "s5-edge") + (c[4] === "far" ? " s5-far" : "");
+        el.style.width = c[2] + "px";
+        el.style.height = (c[3] === "face" ? c[2] : c[2] * 0.34) + "px";
+        el.dataset.x = c[0];
+        el.dataset.y = c[1];
+        el.dataset.near = c[4] === "near" ? 1 : 0;
+        host.appendChild(el);
+      });
+      const dh = document.getElementById("s5-dots");
+      for (let i = 0; i < 9; i++) {
+        const d = document.createElement("div");
+        d.className = "s5-d";
+        const s = 20 + (i % 3) * 6;
+        d.style.width = s + "px";
+        d.style.height = s + "px";
+        dh.appendChild(d);
+      }
+      const tl = gsap.timeline({ paused: true });
+      // paredes fecham a partir do disco vermelho
+      tl.fromTo("#s5-wall-t", { y: -320 }, { y: 0, duration: 0.7, ease: "expo.out" }, 0);
+      tl.fromTo("#s5-wall-b", { y: 440 }, { y: 0, duration: 0.7, ease: "expo.out" }, 0);
+      tl.fromTo("#s5-cells", { scale: 1.3, opacity: 0, transformOrigin: "540px 900px" }, { scale: 1, opacity: 1, duration: 0.6, ease: "expo.out" }, 0);
+      // fluxo constante para a direita
+      document.querySelectorAll(".s5-c").forEach((el, i) => {
+        const near = el.dataset.near === "1";
+        const dist = near ? 1500 : 900;
+        tl.fromTo(el, { x: +el.dataset.x, y: +el.dataset.y, rotation: (i * 23) % 40 - 20 }, { x: +el.dataset.x + dist, y: +el.dataset.y + ((i % 3) - 1) * 40, rotation: ((i * 23) % 40) - 20 + (i % 2 ? 25 : -25), duration: 5.6, ease: "none" }, 0);
+      });
+      // água atravessa a parede e entra no fluxo
+      document.querySelectorAll(".s5-d").forEach((d, i) => {
+        const x0 = 80 + i * 105;
+        const t0 = 0.55 + i * 0.13;
+        tl.fromTo(d, { x: x0, y: 230, opacity: 0, scale: 0.4 }, { y: 520 + (i % 4) * 110, opacity: 1, scale: 1, duration: 0.9, ease: "power2.out" }, t0);
+        tl.to(d, { x: x0 + 1100, duration: 4.2, ease: "power1.in" }, t0 + 0.6);
+      });
+      tl.fromTo("#s5-name", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 2.15);
+      tl.fromTo("#s5-tag", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 3.0);
+      tl.to(["#s5-name", "#s5-tag"], { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 4.85);
+      // chicote rumo ao coração
+      tl.to("#s5-world", { x: -1300, filter: "blur(16px)", duration: 0.55, ease: "power3.in" }, 5.05);
+      window.__timelines["s5"] = tl;
+    })();
+  </script>
+</template>

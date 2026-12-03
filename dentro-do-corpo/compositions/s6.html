@@ -1,0 +1,148 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(80% 55% at 50% 52%, #ec8a72 0%, #d65a50 55%, #b83a42 100%);
+    }
+    #s6-world {
+      position: absolute;
+      inset: 0;
+    }
+    #s6-svg {
+      overflow: visible;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .s6-label {
+      position: absolute;
+      left: 120px;
+      top: 300px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 96px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: #fff6ef;
+      text-shadow: 0 5px 0 rgba(60, 8, 18, 0.45);
+    }
+    #s6-count {
+      position: absolute;
+      left: 120px;
+      top: 410px;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 150px;
+      line-height: 1;
+      color: #fff6ef;
+      text-shadow: 0 8px 0 rgba(60, 8, 18, 0.5);
+      font-variant-numeric: tabular-nums;
+    }
+    #s6-tag {
+      position: absolute;
+      left: 126px;
+      top: 568px;
+      font-family: "Inter", sans-serif;
+      font-weight: 900;
+      font-size: 48px;
+      color: #fff6ef;
+      text-shadow: 0 4px 0 rgba(60, 8, 18, 0.5);
+    }
+  </style>
+  <div id="root" data-composition-id="s6" data-width="1080" data-height="1920">
+    <div id="s6-world">
+      <svg id="s6-svg" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+        <defs>
+          <radialGradient id="s6-body-g" cx="38%" cy="30%" r="75%">
+            <stop offset="0" stop-color="#ea5a55" />
+            <stop offset="0.45" stop-color="#b81e30" />
+            <stop offset="1" stop-color="#7a1022" />
+          </radialGradient>
+          <linearGradient id="s6-vein-g" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#46579a" />
+            <stop offset="0.5" stop-color="#6a7cc0" />
+            <stop offset="1" stop-color="#46579a" />
+          </linearGradient>
+        </defs>
+        <g id="s6-place" transform="translate(540 1000) scale(0.92) translate(-540 -860)">
+          <!-- aorta descendente: o caminho para baixo -->
+          <path d="M 760 650 C 800 760 760 900 720 1100 C 700 1300 700 1600 700 2600" stroke="#9e1a2c" stroke-width="74" fill="none" stroke-linecap="round" />
+          <g id="s6-heart">
+            <!-- veia cava -->
+            <path d="M 405 760 L 405 470" stroke="url(#s6-vein-g)" stroke-width="66" stroke-linecap="round" fill="none" />
+            <!-- tronco pulmonar -->
+            <path d="M 500 760 C 490 680 500 630 560 610 C 600 600 640 615 650 640" stroke="#5a6cae" stroke-width="64" stroke-linecap="round" fill="none" />
+            <!-- arco da aorta -->
+            <path d="M 565 760 C 550 600 600 520 680 525 C 745 530 768 590 760 660" stroke="#c22a3a" stroke-width="84" stroke-linecap="round" fill="none" />
+            <path d="M 545 700 C 545 600 590 540 660 535" stroke="#e8605a" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.8" />
+            <g stroke="#c22a3a" stroke-width="32" stroke-linecap="round">
+              <path d="M 618 540 L 606 440" />
+              <path d="M 666 528 L 670 430" />
+              <path d="M 714 538 L 738 446" />
+            </g>
+            <!-- corpo do coração -->
+            <path d="M 380 700 C 300 760 280 900 330 1010 C 380 1120 470 1190 560 1240 C 600 1215 700 1150 760 1060 C 820 960 830 830 770 740 C 720 670 640 650 580 690 C 520 650 440 650 380 700 Z" fill="url(#s6-body-g)" stroke="#6a0c1c" stroke-width="6" />
+            <!-- coronárias -->
+            <g stroke="#7a0f20" stroke-width="11" fill="none" stroke-linecap="round" opacity="0.85">
+              <path d="M 572 720 C 530 820 480 960 540 1180" />
+              <path d="M 540 900 C 470 920 420 960 380 1000" />
+              <path d="M 598 740 C 668 800 730 900 712 1060" />
+            </g>
+            <path d="M 400 760 C 360 820 350 900 372 960" stroke="#f08a7a" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.6" />
+          </g>
+          <!-- sangue saindo pelas artérias a cada batida -->
+          <g id="s6-pulses">
+            <circle class="s6-p" cx="606" cy="440" r="14" fill="#e8424a" />
+            <circle class="s6-p" cx="670" cy="430" r="12" fill="#2ad4ff" stroke="#0a8fc2" stroke-width="2" />
+            <circle class="s6-p" cx="738" cy="446" r="14" fill="#e8424a" />
+            <circle class="s6-p" cx="700" cy="1300" r="16" fill="#e8424a" />
+            <circle class="s6-p" cx="700" cy="1300" r="12" fill="#2ad4ff" stroke="#0a8fc2" stroke-width="2" />
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="s6-label" id="s6-name">CORAÇÃO</div>
+    <div id="s6-count">0</div>
+    <div id="s6-tag">batidas por dia</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // chega do chicote
+      tl.fromTo("#s6-world", { x: 1200, filter: "blur(16px)" }, { x: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0);
+      // batidas sincronizadas com o som (pico do som 1 quadro depois)
+      const beats = [0.558, 1.744, 2.93, 4.117, 5.303, 6.49];
+      beats.forEach((b) => {
+        const t = b - 0.07;
+        tl.fromTo("#s6-heart", { scale: 1, transformOrigin: "560px 900px" }, { scale: 1.075, duration: 0.09, ease: "power2.out" }, t);
+        tl.to("#s6-heart", { scale: 1, duration: 0.38, ease: "power2.inOut" }, t + 0.09);
+      });
+      // pulsos de sangue (só nas 4 primeiras batidas)
+      const ps = document.querySelectorAll(".s6-p");
+      beats.slice(0, 5).forEach((b, k) => {
+        ps.forEach((p, i) => {
+          const up = i < 3;
+          tl.fromTo(p, { x: 0, y: 0, opacity: 0 }, { opacity: 1, duration: 0.05 }, b);
+          tl.to(p, { x: up ? (i - 1) * 40 : 0, y: up ? -420 : 700, duration: 0.8, ease: "power2.out" }, b);
+          tl.to(p, { opacity: 0, duration: 0.15 }, b + 0.65);
+        });
+      });
+      // rótulo e contador
+      tl.fromTo("#s6-name", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.55);
+      const c = { v: 0 };
+      const out = document.getElementById("s6-count");
+      const fmt = () => (out.textContent = Math.round(c.v).toLocaleString("pt-BR"));
+      tl.fromTo("#s6-count", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 2.9);
+      tl.fromTo(c, { v: 0 }, { v: 100000, duration: 1.1, ease: "power3.out", onUpdate: fmt }, 2.9);
+      tl.fromTo("#s6-count", { scale: 1 }, { scale: 1.08, duration: 0.08, ease: "power2.out", transformOrigin: "0% 50%" }, 4.0);
+      tl.to("#s6-count", { scale: 1, duration: 0.3, ease: "power2.inOut" }, 4.08);
+      tl.fromTo("#s6-tag", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 4.05);
+      tl.to(["#s6-name", "#s6-count", "#s6-tag"], { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 6.0);
+      // segue a aorta para baixo
+      tl.to("#s6-world", { y: -1500, filter: "blur(12px)", duration: 0.6, ease: "power3.in" }, 6.4);
+      window.__timelines["s6"] = tl;
+    })();
+  </script>
+</template>
